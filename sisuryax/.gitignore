@@ -1,0 +1,16 @@
+# Secrets
+backend/.env
+android/*/local.properties
+android/*/app/google-services.json
+
+# Build & temp
+temp/
+jsonl/
+**/build/
+**/.gradle/
+**/.kotlin/
+*.log
+
+# OS
+Thumbs.db
+.DS_Store

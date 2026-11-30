@@ -1,0 +1,12 @@
+node_modules/
+**/build/
+**/.gradle/
+**/.kotlin/
+backup/
+sisuryax/temp/
+sisuryax/jsonl/
+sisuryax/backend/.env
+store/bot/src/firebase/server.json
+**/google-services.json
+sisuryax/release/*.jks
+*.log

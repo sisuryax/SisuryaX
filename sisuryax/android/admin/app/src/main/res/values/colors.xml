@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black_background">#090A0F</color>
+    <color name="glass_surface">#181920</color>
+    <color name="accent_cyan">#00E5FF</color>
+    <color name="accent_magenta">#FF2A85</color>
+    <color name="accent_purple">#7928CA</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+</resources>

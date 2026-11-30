@@ -1,0 +1,42 @@
+{
+  "rules": {
+    "config": {
+      ".read": false,
+      ".write": false
+    },
+    "licenses": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "devices": {
+      "$adminUid": {
+        ".read": "auth != null && auth.uid === $adminUid && root.child('licenses').child($adminUid).child('status').val() === 'active'",
+        ".write": "auth != null && auth.uid === $adminUid && root.child('licenses').child($adminUid).child('status').val() === 'active'",
+        "$deviceId": {
+          ".read": "auth != null && root.child('licenses').child($adminUid).child('status').val() === 'active' && (auth.uid === $adminUid || data.child('authUid').val() === auth.uid)",
+          ".write": "auth != null && root.child('licenses').child($adminUid).child('status').val() === 'active' && (auth.uid === $adminUid || data.child('authUid').val() === auth.uid || (newData.child('enrollKey').val() === 'sx_enroll_7f3c9a1e5b2d4c6f8a0e' && newData.child('authUid').val() === auth.uid))"
+        }
+      }
+    },
+    "device_data": {
+      "$adminUid": {
+        "$deviceId": {
+          ".read": "auth != null && root.child('licenses').child($adminUid).child('status').val() === 'active' && (auth.uid === $adminUid || root.child('devices').child($adminUid).child($deviceId).child('authUid').val() === auth.uid)",
+          ".write": "auth != null && root.child('licenses').child($adminUid).child('status').val() === 'active' && (auth.uid === $adminUid || root.child('devices').child($adminUid).child($deviceId).child('authUid').val() === auth.uid)"
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "appcfg": {
+      ".read": true,
+      ".write": false
+    }
+  }
+}

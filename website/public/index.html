@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SisuryaX</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true">
+  <span class="a1"></span>
+  <span class="a2"></span>
+  <span class="a3"></span>
+  <span class="ring"></span>
+</div>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <span class="brand-mark">S</span>
+      <div>
+        <strong>SisuryaX</strong>
+        <small>Panel kontrol</small>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-page="dashboard"><span>Dasbor</span></button>
+      <button class="nav-item" data-page="devices"><span>Perangkat</span><em id="navDevices">0</em></button>
+      <button class="nav-item" data-page="accounts"><span>Akun</span><em id="navAccounts">0</em></button>
+      <button class="nav-item" data-page="licenses"><span>Lisensi</span></button>
+      <button class="nav-item" data-page="settings"><span>Pengaturan</span></button>
+    </nav>
+
+    <div class="side-foot">
+      <span class="dot" id="connDot"></span>
+      <span id="connText">menghubungkan</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Menu">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+          <path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <h1 id="pageTitle">Dasbor</h1>
+      <div class="topbar-right">
+        <span class="muted" id="lastSync">—</span>
+        <button class="btn ghost" id="refreshBtn">Muat ulang</button>
+      </div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="stats">
+        <article class="stat">
+          <span class="stat-label">Perangkat</span>
+          <strong id="stDevices">0</strong>
+          <span class="stat-sub" id="stDevicesSub">0 aktif</span>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Akun</span>
+          <strong id="stAccounts">0</strong>
+          <span class="stat-sub" id="stAccountsSub">0 berlisensi</span>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Pendapatan</span>
+          <strong id="stRevenue">Rp 0</strong>
+          <span class="stat-sub">lisensi seumur hidup</span>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Harga lisensi</span>
+          <strong id="stPrice">Rp 70.000</strong>
+          <span class="stat-sub">default per akun</span>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <header class="card-head">
+            <h2>Pendapatan per bulan</h2>
+            <span class="muted" id="chartRevenueLabel">—</span>
+          </header>
+          <div class="chart" id="revenueChart"></div>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <h2>Status perangkat</h2>
+            <span class="muted" id="chartDeviceLabel">—</span>
+          </header>
+          <div class="chart donut-wrap" id="deviceChart"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <header class="card-head">
+          <h2>Perangkat terbaru</h2>
+          <button class="btn ghost" data-goto="devices">Buka perangkat</button>
+        </header>
+        <div class="table-wrap">
+          <table class="table" id="recentTable">
+            <thead>
+              <tr><th>Perangkat</th><th>Model</th><th>Baterai</th><th>Status</th><th>Terakhir aktif</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="page" id="page-devices">
+      <article class="card">
+        <header class="card-head">
+          <h2>Perangkat</h2>
+          <div class="row">
+            <input class="input" id="deviceSearch" placeholder="Cari nama, model, alamat IP" />
+            <select class="input" id="deviceFilter">
+              <option value="all">Semua</option>
+              <option value="online">Aktif</option>
+              <option value="offline">Nonaktif</option>
+            </select>
+          </div>
+        </header>
+        <div class="table-wrap">
+          <table class="table" id="deviceTable">
+            <thead>
+              <tr><th>Perangkat</th><th>Model</th><th>Baterai</th><th>IP</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="page" id="page-accounts">
+      <article class="card">
+        <header class="card-head">
+          <h2>Akun</h2>
+          <div class="row">
+            <input class="input" id="accountSearch" placeholder="Cari email" />
+          </div>
+        </header>
+        <div class="table-wrap">
+          <table class="table" id="accountTable">
+            <thead>
+              <tr><th>Email</th><th>Dibuat</th><th>Lisensi</th><th>Harga</th><th></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="page" id="page-licenses">
+      <div class="grid-2">
+        <article class="card">
+          <header class="card-head"><h2>Harga default</h2></header>
+          <div class="form">
+            <label>Harga lisensi (Rp)</label>
+            <input class="input" id="defaultPrice" type="number" min="0" step="1000" value="70000" />
+            <p class="hint">Dipakai saat mengaktifkan lisensi baru dari halaman Akun.</p>
+            <button class="btn" id="savePriceBtn">Simpan harga</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card-head"><h2>Akun berlisensi</h2></header>
+          <div class="table-wrap">
+            <table class="table" id="licenseTable">
+              <thead><tr><th>Email</th><th>Status</th><th>Harga</th><th>Diterbitkan</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="grid-2">
+        <article class="card">
+          <header class="card-head"><h2>Pemeliharaan</h2></header>
+          <div class="form">
+            <label class="switch-row">
+              <span>Aktifkan pemeliharaan</span>
+              <input type="checkbox" id="mtEnabled" />
+            </label>
+            <label>Tautan media (gambar / gif / video, isi "-" untuk kosong)</label>
+            <input class="input" id="mtMedia" placeholder="https://..." />
+            <label>Judul</label>
+            <input class="input" id="mtTitle" />
+            <label>Deskripsi</label>
+            <textarea class="input" id="mtDesc" rows="3"></textarea>
+            <label class="switch-row">
+              <span>Tombol tampil</span>
+              <input type="checkbox" id="mtBtnEnabled" />
+            </label>
+            <label>Nama tombol</label>
+            <input class="input" id="mtBtnName" />
+            <label>Tautan tombol</label>
+            <input class="input" id="mtBtnUrl" />
+            <button class="btn" id="saveMaintenance">Simpan pemeliharaan</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card-head"><h2>Pemberitahuan update</h2></header>
+          <div class="form">
+            <label class="switch-row">
+              <span>Tampilkan update</span>
+              <input type="checkbox" id="upEnabled" />
+            </label>
+            <label>Judul</label>
+            <input class="input" id="upTitle" placeholder="Versi baru tersedia" />
+            <label>Deskripsi</label>
+            <textarea class="input" id="upDesc" rows="3"></textarea>
+            <label>Nama tombol</label>
+            <input class="input" id="upBtnName" placeholder="Update sekarang" />
+            <label>Tautan tombol</label>
+            <input class="input" id="upBtnUrl" placeholder="https://..." />
+            <label>Nama pengguna Telegram</label>
+            <input class="input" id="tgUsername" placeholder="@sisuryaofficialkuu" />
+            <button class="btn" id="saveUpdate">Simpan update</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

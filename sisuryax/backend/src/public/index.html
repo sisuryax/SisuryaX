@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SisuryaX Gateway</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace, sans-serif;
+      margin: 40px auto;
+      max-width: 650px;
+      line-height: 1.6;
+      font-size: 14px;
+      color: #111;
+      background: #fafafa;
+      padding: 0 20px;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      background: #e6f4ea;
+      color: #137333;
+      border: 1px solid #ceead6;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: #777;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>SisuryaX Realtime Gateway</h1>
+  <p>Server Status: <span class="badge">ONLINE</span></p>
+
+  <p>Layanan backend realtime untuk kontrol perangkat dan streaming WebRTC.</p>
+
+  <ul>
+    <li>Engine: Node.js + Express</li>
+    <li>Komunikasi: Socket.IO WebSocket (Low-Latency)</li>
+    <li>Signaling: WebRTC Peer-to-Peer</li>
+    <li>Keamanan: Token Handshake Auth, Anti-Flood Rate Limiting, Helmet Security Headers</li>
+  </ul>
+
+  <div class="footer">
+    SisuryaX System Gateway &copy; 2026. All rights reserved.
+  </div>
+</body>
+</html>

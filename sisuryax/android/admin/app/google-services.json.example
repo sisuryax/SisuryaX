@@ -1,0 +1,29 @@
+﻿{
+  "project_info": {
+    "project_number": "123456789000",
+    "project_id": "sisuryax-admin",
+    "storage_bucket": "sisuryax-admin.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:123456789000:android:abcdef0123456789",
+        "android_client_info": {
+          "package_name": "com.sisuryax"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyEXAMPLEKEY_REPLACE_WITH_REAL_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
